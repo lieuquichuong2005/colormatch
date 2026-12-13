@@ -1,5 +1,22 @@
 {
   "dependencies": {
+    "com.cysharp.unitask": {
+      "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#e5acc106ee196bc5a32fb14cdf2987b0f96d11e0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "e5acc106ee196bc5a32fb14cdf2987b0f96d11e0"
+    },
+    "com.quichuong2005.toolkit": {
+      "version": "https://github.com/lieuquichuong2005/QuiChuong2005.git?path=/packages/com.quichuong2005.toolkit#v1.1.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.unity.ugui": "2.0.0"
+      },
+      "hash": "86a604d0bd5e6148c6399264352a0a0ee6d5ae6d"
+    },
     "com.unity.2d.animation": {
       "version": "15.1.0",
       "depth": 0,
