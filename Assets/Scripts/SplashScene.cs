@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 namespace ColorMatch
 {
+    [DefaultExecutionOrder(-20000)] 
     public sealed class SplashScene : MonoBehaviour
     {
         [SerializeField]
