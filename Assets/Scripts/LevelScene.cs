@@ -82,8 +82,8 @@ namespace ColorMatch
 
         private void Start()
         {
-            if (enabled && _audioLibrary.TryGetClip(Audio.BGM_Game, out _))
-                _audio.PlayMusicAsync(Audio.BGM_Game).Forget();
+            if (enabled && _audioLibrary.TryGetClip(Audio.Bgm_gameplay, out _))
+                _audio.PlayMusicAsync(Audio.Bgm_gameplay).Forget();
         }
 
         private void PlaySfx(Audio id)
@@ -240,7 +240,7 @@ namespace ColorMatch
             var waves = _board.FloodFill(cell, _selectedColor);
             _moves++;
             UpdateMovesText();
-            PlaySfx(Audio.SFX_Fill);
+            PlaySfx(Audio.Pop);
 
             _moveCts = new CancellationTokenSource();
             PlayMoveAsync(waves, _selectedColor, _moveCts.Token).Forget();
@@ -274,14 +274,14 @@ namespace ColorMatch
             var score = 1000 + Mathf.Max(0, LevelConfig.MaxMoves - _moves) * 100;
             _levelData.CompleteLevel(_level.Index, stars, score);
 
-            PlaySfx(Audio.SFX_Win);
+            PlaySfx(Audio.LevelCompleted);
             _hud.ShowResult(true, stars, _moves, _level.Index + 1 < _levelLoader.LevelCount);
         }
 
         private void Lose()
         {
             _isFinished = true;
-            PlaySfx(Audio.SFX_Lose);
+            // PlaySfx(Audio.SFX_Lose);
             _hud.ShowResult(false, 0, _moves, false);
         }
 
@@ -297,20 +297,20 @@ namespace ColorMatch
 
         private void OnPaletteSelected(BlockColor color)
         {
-            PlaySfx(Audio.SFX_Click);
+            PlaySfx(Audio.Pop);
             _selectedColor = color;
             _hud.SetSelectedColor(color);
         }
 
         private void OnResetClicked()
         {
-            PlaySfx(Audio.SFX_Click);
+            PlaySfx(Audio.Pop);
             RestartLevel();
         }
 
         private void OnNextClicked()
         {
-            PlaySfx(Audio.SFX_Click);
+            PlaySfx(Audio.Pop);
 
             var next = _level.Index + 1;
             if (next < _levelLoader.LevelCount)
