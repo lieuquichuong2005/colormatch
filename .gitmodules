@@ -1,0 +1,3 @@
+[submodule "Submodules/QuiChuong2005"]
+	path = Submodules/QuiChuong2005
+	url = https://github.com/lieuquichuong2005/QuiChuong2005.git
