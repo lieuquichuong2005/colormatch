@@ -793,6 +793,7 @@ MonoBehaviour:
   _cellSpriteB: {fileID: 21300000, guid: 0827536395ddb314aa7638ae57561ec9, type: 3}
   _frame: {fileID: 8115145734171012263}
   _framePadding: 0.35
+  _cellSpacing: 0.02
 --- !u!1 &4566719281378758033
 GameObject:
   m_ObjectHideFlags: 0
