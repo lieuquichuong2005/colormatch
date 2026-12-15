@@ -15,19 +15,28 @@ MonoBehaviour:
   _entries:
   - Id: 0
     Clip: {fileID: 0}
+    LockDuration: 0
   - Id: 1
     Clip: {fileID: 8300000, guid: ea50ab31ebc927147a96f4b0c81db529, type: 3}
+    LockDuration: 0
   - Id: 2
     Clip: {fileID: 8300000, guid: 9b8006b0f16cc864692e9b3b675cbdc3, type: 3}
+    LockDuration: 0
   - Id: 3
     Clip: {fileID: 8300000, guid: e9aa9ced9074818408a68fc1119729a6, type: 3}
+    LockDuration: 0
   - Id: 4
     Clip: {fileID: 8300000, guid: ac59ead14477c6d4fb83401c68761733, type: 3}
+    LockDuration: 0
   - Id: 5
     Clip: {fileID: 8300000, guid: 4be5b85a88da47d4681123f01ae7592e, type: 3}
+    LockDuration: 0
   - Id: 6
     Clip: {fileID: 8300000, guid: 59e447eeb50931446baf55eb8e5bfe31, type: 3}
+    LockDuration: 0.2
   - Id: 7
     Clip: {fileID: 8300000, guid: c38e814fe8828714e86e1c4015977545, type: 3}
+    LockDuration: 0
   - Id: 8
     Clip: {fileID: 8300000, guid: b252268a6524cc8408f56fd3fb485cbe, type: 3}
+    LockDuration: 0
