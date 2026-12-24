@@ -1,7 +1,6 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using QuiChuong2005;
-using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 
 namespace ColorMatch
