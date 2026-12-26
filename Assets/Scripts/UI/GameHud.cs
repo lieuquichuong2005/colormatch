@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,9 +21,6 @@ namespace ColorMatch
         private TextMeshProUGUI _levelText;
 
         [SerializeField]
-        private TextMeshProUGUI _objectiveText;
-
-        [SerializeField]
         private Image _targetIcon;
 
         [SerializeField]
@@ -30,6 +28,9 @@ namespace ColorMatch
 
         [SerializeField]
         private Button _resetButton;
+
+        [SerializeField]
+        private Button _settingButton;
 
         [Header("Palette")]
         [SerializeField]
@@ -67,6 +68,7 @@ namespace ColorMatch
         private void Awake()
         {
             _resetButton.onClick.AddListener(() => ResetClicked?.Invoke());
+            _settingButton.onClick.AddListener(() => _ = ShowSettingDialog());
             _nextButton.onClick.AddListener(() => NextClicked?.Invoke());
             _retryButton.onClick.AddListener(() => RetryClicked?.Invoke());
             HideResult();
@@ -79,16 +81,14 @@ namespace ColorMatch
 
         public void SetObjective(BlockColor target, Sprite targetSprite)
         {
-            _objectiveText.text = $"Turn all the blocks into <b>{target}</b>";
             _targetIcon.sprite = targetSprite;
             _targetIcon.enabled = targetSprite != null;
             _targetIcon.preserveAspect = true;
         }
 
-        public void SetMoves(int used, int max, float timeLeft = -1f)
+        public void SetMoves(int used, int max)
         {
-            var moves = max > 0 ? $"Moves {used}/{max}" : $"Moves {used}";
-            _movesText.text = timeLeft >= 0f ? $"{moves}   Time {Mathf.CeilToInt(timeLeft)}s" : moves;
+            _movesText.text = $"Move: {max - used}";
         }
 
         public void BuildPalette(IReadOnlyList<BlockColor> palette, Func<BlockColor, Sprite> spriteProvider)
@@ -148,6 +148,11 @@ namespace ColorMatch
                 _bottomBar.GetWorldCorners(corners);
                 bottom = Mathf.Max(0f, corners[1].y);
             }
+        }
+
+        private async UniTask ShowSettingDialog()
+        {
+            Debug.Log("Show Setting Dialog");
         }
     }
 }

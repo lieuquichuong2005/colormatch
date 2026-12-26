@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 namespace ColorMatch
 {
+    [DefaultExecutionOrder(-20000)]
     public sealed class SplashScene : MonoBehaviour
     {
         [SerializeField]
@@ -96,7 +97,7 @@ namespace ColorMatch
                 if (remaining > 0f)
                     await UniTask.Delay(TimeSpan.FromSeconds(remaining), cancellationToken: token);
 
-                var levelIndex = locator.Get<ILevelLoaderService>().GetResumeLevelIndex();
+                var levelIndex = ResolveStartLevelIndex(locator);
                 _baseMessage = $"Level {levelIndex + 1}";
 
                 var sceneService = locator.Get<ISceneService>();
@@ -166,6 +167,27 @@ namespace ColorMatch
                 if (cancelled)
                     return;
             }
+        }
+
+        private int ResolveStartLevelIndex(ServiceLocator serviceLocator)
+        {
+#if UNITY_EDITOR
+            if (LevelEditorPlay.TryConsume(out var levelPrefab))
+            {
+                var allLevel = serviceLocator.Get<ILevelDataService>().GetAllLevelInfo();
+                foreach (var levelInfo in allLevel)
+                {
+                    if (levelInfo.Prefab == levelPrefab)
+                    {
+                        return levelInfo.Index;
+                    }
+
+                    Debug.LogWarning($"[Splash] Prefab '{levelPrefab.name}' chưa nằm trong LevelCatalog - " +
+                                     "chơi theo tiến trình bình thường.");
+                }
+            }
+#endif
+            return serviceLocator.Get<ILevelLoaderService>().GetResumeLevelIndex();
         }
     }
 }

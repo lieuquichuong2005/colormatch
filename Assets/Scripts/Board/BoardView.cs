@@ -32,6 +32,9 @@ namespace ColorMatch
         [SerializeField, Min(0f), Tooltip("Khoảng viền khung bao quanh bàn chơi (world unit)")]
         private float _framePadding = 0.35f;
 
+        [SerializeField, Min(0f), Tooltip("Khoảng hở giữa các cell (world unit)")]
+        private float _cellSpacing = 0.08f;
+
         private readonly Dictionary<Vector2Int, BlockView> _blocks = new();
         private readonly List<SpriteRenderer> _cells = new();
 
@@ -60,7 +63,9 @@ namespace ColorMatch
             var cellSize = tilemap.layoutGrid.cellSize;
             var cellWorldSize = Mathf.Min(cellSize.x * tilemap.transform.lossyScale.x,
                 cellSize.y * tilemap.transform.lossyScale.y);
-            _blockSize = cellWorldSize * _config.BlockFillRatio;
+
+            var visualCellSize = Mathf.Max(0.01f, cellWorldSize - _cellSpacing);
+            _blockSize = visualCellSize * _config.BlockFillRatio;
 
             var hasBounds = false;
             var bounds = new Bounds();
@@ -78,7 +83,7 @@ namespace ColorMatch
                     var cell = _pool.Spawn(_cellPrefab, center, Quaternion.identity, transform);
                     cell.sprite = (pair.Key.x + pair.Key.y) % 2 == 0 ? _cellSpriteA : _cellSpriteB;
                     cell.sortingOrder = CellSortingOrder;
-                    FitSprite(cell, cellWorldSize);
+                    FitSprite(cell, visualCellSize);
                     _cells.Add(cell);
                 }
 

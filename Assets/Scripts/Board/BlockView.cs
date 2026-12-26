@@ -8,6 +8,9 @@ namespace ColorMatch
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class BlockView : MonoBehaviour, IPoolable
     {
+        [Inject]
+        private IAudioService _audioService;
+
         [SerializeField]
         private SpriteRenderer _renderer;
 
@@ -23,6 +26,8 @@ namespace ColorMatch
 
         private void Awake()
         {
+            ServiceLocator.Instance.Resolve(this);
+
             if (_renderer == null)
                 _renderer = GetComponent<SpriteRenderer>();
         }
@@ -54,6 +59,7 @@ namespace ColorMatch
 
         public async UniTask PopAsync(float duration, CancellationToken token)
         {
+            _audioService.PlaySfx(Audio.Ting);
             var elapsed = 0f;
             while (elapsed < duration)
             {

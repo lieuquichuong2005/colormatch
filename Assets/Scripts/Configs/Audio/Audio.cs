@@ -1,9 +1,12 @@
 public enum Audio
 {
     None,
-    SFX_Click,
-    SFX_Fill,
-    SFX_Win,
-    SFX_Lose,
-    BGM_Game,
+    Pop,
+    Combo1,
+    Combo2,
+    Combo3,
+    LevelCompleted,
+    Ting,
+    Star,
+    Bgm_gameplay,
 }
