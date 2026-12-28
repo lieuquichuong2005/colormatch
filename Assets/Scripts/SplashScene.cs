@@ -17,9 +17,6 @@ namespace ColorMatch
         [SerializeField]
         private TextMeshProUGUI _loadingText;
 
-        // [SerializeField]
-        // private Button _retryButton;
-
         [SerializeField, Tooltip("Số giây giữa mỗi lần đổi số chấm")]
         private float _dotIntervalSeconds = 0.4f;
 
@@ -38,12 +35,6 @@ namespace ColorMatch
             _bootstrap = BootstrapBase.Current != null
                 ? BootstrapBase.Current
                 : Instantiate(_bootstrapPrefab);
-
-            // if (_retryButton != null)
-            // {
-            //     _retryButton.gameObject.SetActive(false);
-            //     _retryButton.onClick.AddListener(() => StartFlowAsync().Forget());
-            // }
         }
 
         private void OnEnable()
@@ -76,9 +67,6 @@ namespace ColorMatch
         {
             var token = _lifetimeCts.Token;
 
-            // if (_retryButton != null)
-            //     _retryButton.gameObject.SetActive(false);
-
             StartDotAnimation("Loading");
             var startTime = Time.realtimeSinceStartup;
 
@@ -98,19 +86,7 @@ namespace ColorMatch
                     await UniTask.Delay(TimeSpan.FromSeconds(remaining), cancellationToken: token);
 
                 var levelIndex = ResolveStartLevelIndex(locator);
-                // _baseMessage = $"Level {levelIndex + 1}";
-
-                var sceneService = locator.Get<ISceneService>();
-                if (locator.TryGet<ISceneTransition>(out var transition))
-                {
-                    await sceneService.LoadSceneWithTransitionAsync<LevelScene>(
-                        config.LevelSceneName, transition, scene => scene.SetupAsync(levelIndex));
-                }
-                else
-                {
-                    await sceneService.LoadSceneAsync<LevelScene>(
-                        config.LevelSceneName, scene => scene.SetupAsync(levelIndex));
-                }
+                await LoadScene(locator, config, levelIndex);
             }
             catch (OperationCanceledException)
             {
@@ -131,9 +107,6 @@ namespace ColorMatch
 
             if (_loadingText != null)
                 _loadingText.text = $"<color=#FF6B6B>Error</color>\n<size=60%>{message}</size>";
-
-            // if (_retryButton != null)
-            //     _retryButton.gameObject.SetActive(true);
         }
 
         private void StartDotAnimation(string message)
@@ -188,6 +161,20 @@ namespace ColorMatch
             }
 #endif
             return serviceLocator.Get<ILevelLoaderService>().GetResumeLevelIndex();
+        }
+
+        private async UniTask LoadScene(ServiceLocator locator, IGameConfig config, int levelIndex)
+        {
+            var sceneService = locator.Get<ISceneService>();
+
+            if (levelIndex >= 1)
+            {
+                await sceneService.LoadSceneAsync<MenuScene>(nameof(MenuScene));
+                return;
+            }
+
+            await sceneService.LoadSceneAsync<LevelScene>(
+                config.LevelSceneName, scene => scene.SetupAsync(levelIndex));
         }
     }
 }
