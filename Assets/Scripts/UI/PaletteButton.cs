@@ -17,9 +17,6 @@ namespace ColorMatch
         private GameObject _selectedMarker;
 
         [SerializeField]
-        private TextMeshProUGUI _hotkeyText;
-
-        [SerializeField]
         private float _selectedScale = 1.15f;
 
         public event Action<PaletteButton> Clicked;
@@ -31,15 +28,12 @@ namespace ColorMatch
             _button.onClick.AddListener(() => Clicked?.Invoke(this));
         }
 
-        public void Setup(BlockColor color, Sprite sprite, int hotkey)
+        public void Setup(BlockColor color, Sprite sprite)
         {
             Color = color;
             _icon.sprite = sprite;
             _icon.enabled = sprite != null;
             _icon.preserveAspect = true;
-
-            if (_hotkeyText != null)
-                _hotkeyText.text = hotkey.ToString();
 
             SetSelected(false);
         }

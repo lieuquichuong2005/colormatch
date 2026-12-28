@@ -26,6 +26,9 @@ MonoBehaviour:
     m_path: Assets/Scenes/SplashScene.unity
     m_guid: 8c9cfa26abfee488c85f1582747f6a02
   - m_enabled: 1
+    m_path: Assets/Scenes/MenuScene.unity
+    m_guid: e2736f209af9bb5498fcef6e9cd28921
+  - m_enabled: 1
     m_path: Assets/Scenes/LevelScene.unity
     m_guid: eae21587b819e924ba7992126e002d17
   m_HasScriptingDefines: 0
