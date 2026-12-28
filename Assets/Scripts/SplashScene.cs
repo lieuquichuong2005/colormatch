@@ -17,8 +17,8 @@ namespace ColorMatch
         [SerializeField]
         private TextMeshProUGUI _loadingText;
 
-        [SerializeField]
-        private Button _retryButton;
+        // [SerializeField]
+        // private Button _retryButton;
 
         [SerializeField, Tooltip("Số giây giữa mỗi lần đổi số chấm")]
         private float _dotIntervalSeconds = 0.4f;
@@ -39,11 +39,11 @@ namespace ColorMatch
                 ? BootstrapBase.Current
                 : Instantiate(_bootstrapPrefab);
 
-            if (_retryButton != null)
-            {
-                _retryButton.gameObject.SetActive(false);
-                _retryButton.onClick.AddListener(() => StartFlowAsync().Forget());
-            }
+            // if (_retryButton != null)
+            // {
+            //     _retryButton.gameObject.SetActive(false);
+            //     _retryButton.onClick.AddListener(() => StartFlowAsync().Forget());
+            // }
         }
 
         private void OnEnable()
@@ -76,8 +76,8 @@ namespace ColorMatch
         {
             var token = _lifetimeCts.Token;
 
-            if (_retryButton != null)
-                _retryButton.gameObject.SetActive(false);
+            // if (_retryButton != null)
+            //     _retryButton.gameObject.SetActive(false);
 
             StartDotAnimation("Loading");
             var startTime = Time.realtimeSinceStartup;
@@ -98,7 +98,7 @@ namespace ColorMatch
                     await UniTask.Delay(TimeSpan.FromSeconds(remaining), cancellationToken: token);
 
                 var levelIndex = ResolveStartLevelIndex(locator);
-                _baseMessage = $"Level {levelIndex + 1}";
+                // _baseMessage = $"Level {levelIndex + 1}";
 
                 var sceneService = locator.Get<ISceneService>();
                 if (locator.TryGet<ISceneTransition>(out var transition))
@@ -132,8 +132,8 @@ namespace ColorMatch
             if (_loadingText != null)
                 _loadingText.text = $"<color=#FF6B6B>Error</color>\n<size=60%>{message}</size>";
 
-            if (_retryButton != null)
-                _retryButton.gameObject.SetActive(true);
+            // if (_retryButton != null)
+            //     _retryButton.gameObject.SetActive(true);
         }
 
         private void StartDotAnimation(string message)

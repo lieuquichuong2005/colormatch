@@ -130,8 +130,6 @@ namespace ColorMatch
             ResetState();
 
             _isReady = true;
-            Debug.Log(
-                $"[LevelScene] Load level {index + 1}/{_levelLoader.LevelCount} '{_level.Instance.name}': {_board.CellCount} ô, đích {LevelConfig.TargetColor}, tối đa {LevelConfig.MaxMoves} nước.");
         }
 
         private void RestartLevel()
