@@ -1,7 +1,10 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using QuiChuong2005;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -11,6 +14,13 @@ namespace ColorMatch
 {
     public sealed class LevelScene : MonoBehaviour
     {
+        [Serializable]
+        public class TargetIconByColor
+        {
+            public BlockColor BlockColor;
+            public Sprite Icon;
+        }
+
         [Inject]
         private IGameConfig _config;
 
@@ -43,6 +53,9 @@ namespace ColorMatch
 
         [SerializeField, Range(0f, 0.2f), Tooltip("Lề quanh bàn chơi, tính theo % chiều rộng màn hình")]
         private float _boardPaddingRatio = 0.04f;
+
+        [SerializeField]
+        private List<TargetIconByColor> _targetIcons;
 
         private LoadedLevel _level;
         private BoardModel _board;
@@ -120,7 +133,11 @@ namespace ColorMatch
             _level = _levelLoader.Load(index, _levelRoot);
 
             _hud.SetLevel(index + 1, LevelConfig.IsHardLevel);
-            _hud.SetObjective(LevelConfig.TargetColor, GetSprite(LevelConfig.TargetColor));
+            if (TryGetTargetIcon(LevelConfig.TargetColor, out var targetIcon))
+            {
+                _hud.SetObjective(targetIcon);
+            }
+
             _hud.BuildPalette(LevelConfig.Palette, GetSprite);
 
             _board = _level.InitialBoard.Clone();
@@ -331,6 +348,59 @@ namespace ColorMatch
             _moveCts?.Dispose();
             _moveCts = null;
             _isBusy = false;
+        }
+
+        private bool TryGetTargetIcon(BlockColor color, out Sprite targetIcon)
+        {
+            foreach (var config in _targetIcons)
+            {
+                if (config.BlockColor == color)
+                {
+                    targetIcon = config.Icon;
+                    return true;
+                }
+            }
+
+            targetIcon = null;
+            return false;
+        }
+
+        [Button]
+        private void AutoCreateTargetIconConfig()
+        {
+#if UNITY_EDITOR
+            const string folder = "Assets/Images/LevelScene/Target-Icon";
+
+            if (!AssetDatabase.IsValidFolder(folder))
+            {
+                Debug.LogError($"Không tìm thấy thư mục: {folder}", this);
+                return;
+            }
+
+            var sprites = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var guid in AssetDatabase.FindAssets("t:Sprite", new[] { folder }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (sprite != null)
+                    sprites[Path.GetFileNameWithoutExtension(path)] = sprite;
+            }
+
+            Undo.RecordObject(this, "Auto Create Target Icon Config");
+            _targetIcons.Clear();
+
+            foreach (BlockColor color in Enum.GetValues(typeof(BlockColor)))
+            {
+                if (!sprites.TryGetValue(color.ToString(), out var sprite))
+                    Debug.LogWarning($"Thiếu sprite cho {color} trong {folder}", this);
+
+                _targetIcons.Add(new TargetIconByColor() { BlockColor = color, Icon = sprite });
+            }
+
+            EditorUtility.SetDirty(this);
+            AssetDatabase.SaveAssets();
+#endif
         }
     }
 }

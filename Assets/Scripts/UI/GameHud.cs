@@ -79,7 +79,7 @@ namespace ColorMatch
             _levelText.text = isHard ? $"LEVEL {levelNumber}  <color=#FF5A5A>HARD</color>" : $"LEVEL {levelNumber}";
         }
 
-        public void SetObjective(BlockColor target, Sprite targetSprite)
+        public void SetObjective(Sprite targetSprite)
         {
             _targetIcon.sprite = targetSprite;
             _targetIcon.enabled = targetSprite != null;
@@ -99,10 +99,10 @@ namespace ColorMatch
 
             _paletteButtons.Clear();
 
-            for (var i = 0; i < palette.Count; i++)
+            foreach (var t in palette)
             {
                 var button = Instantiate(_paletteButtonPrefab, _paletteContainer);
-                button.Setup(palette[i], spriteProvider(palette[i]), i + 1);
+                button.Setup(t, spriteProvider(t));
                 button.Clicked += b => PaletteSelected?.Invoke(b.Color);
                 _paletteButtons.Add(button);
             }
